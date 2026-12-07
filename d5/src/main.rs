@@ -37,7 +37,7 @@ impl Buttons {
     }
 
     pub fn press_button(&self, input: u32) -> u32 {
-        match self {
+        let value = match self {
             Self::Append(i) => (input * 10) + i,
             Self::Multiply(i) => input * i,
             Self::Divide(i) => input / i,
@@ -78,6 +78,11 @@ impl Buttons {
                 result
             }
             Self::Backspace => input / 10,
+        };
+        if value > 10000 {
+            input
+        } else {
+            value
         }
     }
 }
@@ -143,13 +148,7 @@ fn part_2(buttons: Vec<Buttons>) -> Vec<u32> {
         let mut num = 0;
         for b in button_index.clone() {
             // println!("{button_index:?}");
-            let next_num = buttons[b].press_button(num);
-
-            if next_num >= 10000 {
-                break;
-            }
-
-            num = next_num;
+            num = buttons[b].press_button(num);
         }
 
         for i in button_index.iter_mut() {
